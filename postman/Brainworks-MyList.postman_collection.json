@@ -1,0 +1,100 @@
+{
+  "info": {
+    "_postman_id": "9f5baf7f-5f5b-4c58-9d0f-collection-demo",
+    "name": "Brainworks MyList API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "gpt-helper"
+  },
+  "item": [
+    {
+      "name": "Add to My List",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contentId\": \"{{contentId}}\",\n  \"contentType\": \"movie\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/my-list",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "my-list"
+          ]
+        },
+        "description": "Adds an item to the authenticated user's list.\n\n- contentType: \"movie\" | \"tvshow\"\n- contentId: use a Movie/TVShow document _id. If you ran the seed script, you can copy the created IDs from Mongo."
+      },
+      "response": []
+    },
+    {
+      "name": "List My Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/my-list?page=1&limit=20",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "my-list"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        },
+        "description": "Returns paginated items for the authenticated user."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete My List (by listId)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/my-list/{{listId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "my-list",
+            "{{listId}}"
+          ]
+        },
+        "description": "Deletes the entire MyList document for the authenticated user by its _id.\n\nIf you ran the seed script, find the MyList _id for user mock-user-1234567890 and place it in {{listId}}."
+      },
+      "response": []
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "contentId",
+      "value": ""
+    },
+    {
+      "key": "listId",
+      "value": ""
+    }
+  ]
+}
+

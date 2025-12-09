@@ -1,0 +1,32 @@
+{
+    "name": "Brainworks Assessment",
+    "version": "1.0.0",
+    "description": "My List Feature Backend using Express.js, TypeScript & MongoDB",
+    "main": "dist/server.js",
+    "scripts": {
+      "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+      "build": "tsc",
+      "start": "node dist/server.js"
+    },
+    "keywords": [
+      "express",
+      "typescript",
+      "mongodb",
+      "mylist",
+      "backend-api"
+    ],
+    "author": "Himanshu",
+    "license": "MIT",
+    "dependencies": {
+      "dotenv": "^16.4.5",
+      "express": "^4.21.2",
+      "mongoose": "^8.3.3"
+    },
+    "devDependencies": {
+      "@types/express": "^4.17.21",
+      "@types/node": "^22.10.2",
+      "ts-node-dev": "^2.0.0",
+      "typescript": "^5.7.2"
+    }
+  }
+  
